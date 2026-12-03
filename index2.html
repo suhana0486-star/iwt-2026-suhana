@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Birthday Surprise 🎂</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffd6e7, #e8d7ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* ---------- SCREENS ---------- */
+
+        .screen {
+            display: none;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* ---------- TEXT ---------- */
+
+        h1 {
+            color: #c92f72;
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #c92f72;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #444;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        /* ---------- BUTTON ---------- */
+
+        button {
+            border: none;
+            background: #d63384;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 17px;
+            margin-top: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            background: #b9276d;
+        }
+
+        /* ---------- ENVELOPE ---------- */
+
+        .envelope {
+            width: 280px;
+            height: 180px;
+            background: #ff8fab;
+            margin: 35px auto 20px;
+            position: relative;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 100px solid #ffb3c6;
+        }
+
+        .envelope-heart {
+            position: absolute;
+            top: 65px;
+            left: 115px;
+            font-size: 45px;
+            z-index: 2;
+        }
+
+        /* ---------- LETTER ---------- */
+
+        .letter-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .cake {
+            font-size: 70px;
+            margin-bottom: 15px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        .small-heart {
+            font-size: 25px;
+            margin: 15px;
+        }
+
+        /* ---------- FLOATING HEARTS ---------- */
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 25px;
+            animation: floatUp 7s linear infinite;
+            pointer-events: none;
+        }
+
+        .heart:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .heart:nth-child(2) {
+            left: 25%;
+            animation-delay: 2s;
+        }
+
+        .heart:nth-child(3) {
+            left: 50%;
+            animation-delay: 4s;
+        }
+
+        .heart:nth-child(4) {
+            left: 75%;
+            animation-delay: 1s;
+        }
+
+        .heart:nth-child(5) {
+            left: 90%;
+            animation-delay: 3s;
+        }
+
+        /* ---------- ANIMATIONS ---------- */
+
+        @keyframes fadeIn {
+
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+        }
+
+        @keyframes bounce {
+
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-10px);
+            }
+
+        }
+
+        @keyframes floatUp {
+
+            0% {
+                bottom: -50px;
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                bottom: 110vh;
+                opacity: 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- FLOATING HEARTS -->
+
+    <div class="heart">💗</div>
+    <div class="heart">💕</div>
+    <div class="heart">💖</div>
+    <div class="heart">💗</div>
+    <div class="heart">💓</div>
+
+
+    <!-- ============================= -->
+    <!-- SCREEN 1 : WELCOME -->
+    <!-- ============================= -->
+
+    <div id="screen1" class="screen active">
+
+        <h1>
+            Hey Birthday Boy! 🎀
+        </h1>
+
+        <p>
+            Your girl made something for you...
+            <br>
+            Sooo, are you ready? 👀
+        </p>
+
+        <button onclick="showScreen(2)">
+            Open it 💌
+        </button>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- SCREEN 2 : ENVELOPE -->
+    <!-- ============================= -->
+
+    <div id="screen2" class="screen">
+
+        <h1>
+            There's a letter for you 💌
+        </h1>
+
+        <div class="envelope" onclick="showScreen(3)">
+
+            <div class="envelope-heart">
+                💗
+            </div>
+
+        </div>
+
+        <p>
+            Click the envelope 👆
+        </p>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- SCREEN 3 : BIRTHDAY LETTER -->
+    <!-- ============================= -->
+
+    <div id="screen3" class="screen">
+
+        <div class="letter-box">
+
+            <div class="cake">
+                🎂
+            </div>
+
+            <h2>
+                Happy Birthday Pushii ! 🥳
+            </h2>
+
+            <p>
+                Okayyy first of all...
+                <br>
+                HAPPY BIRTHDAYYY! 🎉💗
+            </p>
+
+            <div class="small-heart">
+                💕
+            </div>
+
+            <p>
+                I hope your day is filled with happiness,
+                good food, lots of laughter and obviously
+                some amazing memories god bless you with alot 
+                of success babby. ✨
+            </p>
+
+            <br>
+
+            <p>
+                Thank you for being such an amazing partner.
+                Life would definitely be a little more boring
+                without you. 😂 
+            </p>
+
+            <br>
+
+            <p>
+                Stay the same chaotic, annoying and
+                wonderful person you are. 😭😂 btw you are
+                calmest person i know. 
+
+            </p>
+
+            <br>
+
+            <p>
+                Have the BEST birthday ever! 🎂✨
+            </p>
+
+            <button onclick="showScreen(4)">
+                One more thing... 👀
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- SCREEN 4 : FINAL MESSAGE -->
+    <!-- ============================= -->
+
+    <div id="screen4" class="screen">
+
+        <div class="letter-box">
+
+            <div class="cake">
+                🎂✨🎈
+            </div>
+
+            <h2>
+                Okay, that's it... 💗
+            </h2>
+
+            <p>
+                But seriously...
+            </p>
+
+            <br>
+
+            <p>
+                I hope this year brings you
+                everything you've been wishing for. 🫶
+            </p>
+
+            <br>
+
+            <p>
+                Keep smiling, keep annoying everyone,
+                and keep being you. 😂💗
+            </p>
+
+            <br>
+
+            <h2>
+                Happy Birthday once again! 🎉
+            </h2>
+
+            <p>
+                I LOVEE YOUU ALOTT !!! 😭💗
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ============================= -->
+
+    <script>
+
+        function showScreen(number) {
+
+            // Hide ALL screens
+            document.querySelectorAll(".screen").forEach(function(screen) {
+
+                screen.classList.remove("active");
+
+            });
+
+
+            // Show selected screen
+            document
+                .getElementById("screen" + number)
+                .classList.add("active");
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotating Colourful Flower</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #111;
+        }
+
+        .flower {
+            width: 180px;
+            height: 180px;
+            position: relative;
+            animation: rotate 5s linear infinite;
+        }
+
+        .petal {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            top: 50px;
+            left: 50px;
+            transform-origin: 40px 40px;
+        }
+
+        .petal:nth-child(1) {
+            background: #ff1744;
+            transform: rotate(0deg) translateY(-55px);
+        }
+
+        .petal:nth-child(2) {
+            background: #ff9100;
+            transform: rotate(60deg) translateY(-55px);
+        }
+
+        .petal:nth-child(3) {
+            background: #ffea00;
+            transform: rotate(120deg) translateY(-55px);
+        }
+
+        .petal:nth-child(4) {
+            background: #00e676;
+            transform: rotate(180deg) translateY(-55px);
+        }
+
+        .petal:nth-child(5) {
+            background: #00b0ff;
+            transform: rotate(240deg) translateY(-55px);
+        }
+
+        .petal:nth-child(6) {
+            background: #d500f9;
+            transform: rotate(300deg) translateY(-55px);
+        }
+
+        .center {
+            position: absolute;
+            width: 55px;
+            height: 55px;
+            background: #fff176;
+            border-radius: 50%;
+            top: 62px;
+            left: 62px;
+            z-index: 2;
+            box-shadow: 0 0 20px #fff176;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="flower">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+
+        <div class="center"></div>
+    </div>
+
+</body>
+</html>
