@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Responsive Food Menu</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff5eb;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: brown;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+        }
+
+        .menu-container {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: stretch;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .food-card {
+            background-color: white;
+            width: 250px;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px gray;
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .food-card h2 {
+            color: brown;
+            margin: 10px;
+        }
+
+        .food-card h3 {
+            color: green;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .menu-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .food-card {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Delicious Food Menu</h1>
+    <p>Choose Your Favourite Food!</p>
+
+    <div class="menu-container">
+
+        <div class="food-card">
+            <img src="burger.jpg" alt="Cheese Burger">
+            <h2>Burger</h2>
+            <p>Fresh and delicious cheese burger.</p>
+            <h3>₹150</h3>
+        </div>
+
+        <div class="food-card">
+            <img src="pizza.jpg" alt="Italian Pizza">
+            <h2>Pizza</h2>
+            <p>Hot and cheesy Italian pizza.</p>
+            <h3>₹250</h3>
+        </div>
+
+        <div class="food-card">
+            <img src="pasta.jpg" alt="Pasta">
+            <h2>Pasta</h2>
+            <p>Creamy and tasty white sauce pasta.</p>
+            <h3>₹180</h3>
+        </div>
+
+        <div class="food-card">
+            <img src="sandwhich.jpg" alt="Sandwich">
+            <h2>Sandwich</h2>
+            <p>Fresh vegetable grilled sandwich.</p>
+            <h3>₹120</h3>
+        </div>
+
+    </div>
+
+</body>
+</html>
